@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Haknim — URL Shortener</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="grid-bg"></div>
+
+  <header>
+    <div class="brand">
+      <div class="brand-slash">/</div>
+      <div class="brand-name">HAKNIM</div>
+    </div>
+    <div class="header-tag">URL Shortener</div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-title">Make it <span class="accent">short.</span></div>
+      <div class="hero-sub">Paste a long URL and get a clean, shareable short link instantly.</div>
+    </div>
+
+    <div class="input-card">
+      <div class="input-row">
+        <input type="url" id="urlInput" class="url-input" placeholder="https://your-very-long-url.com/goes/here/…" autocomplete="off"/>
+        <button class="shorten-btn" id="shortenBtn">
+          <span id="btnText">Shorten →</span>
+          <div class="btn-spinner" id="btnSpinner" style="display:none"></div>
+        </button>
+      </div>
+      <div class="error-msg" id="errorMsg"></div>
+
+      <div class="result-box" id="resultBox" style="display:none">
+        <div class="result-left">
+          <div class="result-label">SHORT LINK</div>
+          <a class="result-link" id="resultLink" target="_blank" rel="noopener"></a>
+          <div class="result-original" id="resultOriginal"></div>
+        </div>
+        <div class="result-right">
+          <button class="copy-btn" id="copyBtn">Copy</button>
+          <div class="qr-wrap" id="qrWrap"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- History -->
+    <div class="history-section" id="historySection" style="display:none">
+      <div class="history-header">
+        <div class="history-title">Recent Links</div>
+        <button class="clear-history-btn" id="clearHistoryBtn">Clear All</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row" id="statsRow" style="display:none">
+      <div class="stat-card">
+        <div class="stat-num" id="statTotal">0</div>
+        <div class="stat-label">Total Shortened</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statToday">0</div>
+        <div class="stat-label">Today</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statSaved">0</div>
+        <div class="stat-label">Characters Saved</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>Haknim · URL Shortener · Ahmad Project Powered by TinyURL API</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
